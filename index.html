@@ -178,7 +178,7 @@ nav a:hover{color:var(--navy);box-shadow:inset 0 -2px 0 var(--red)}
 .proj h3{color:var(--navy)}
 .proj .k{font-size:13px;font-weight:700;color:var(--red)}
 .proj p{color:var(--soft);font-size:15.5px;margin:0}
-.proj .why{font-style:italic}
+.proj .why{font-style:italic;font-weight:600;color:var(--navy);margin:4px 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
 .chips span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--navy)}
 .proj a.gh{color:var(--navy);text-decoration-color:var(--red);font-weight:800;font-size:14.5px;text-decoration-thickness:2px;text-underline-offset:4px}
@@ -392,7 +392,7 @@ const projects=[
  {k:'Databases',t:'Personal Health Record System',d:'I led a team of five building a secure platform where people keep their visits, lab results, medications and vaccinations in one place. It has a Java Swing front end and a BCNF-normalised MySQL database.',w:'So that changing cities or hospitals never means losing your medical history.',c:['MySQL','Java'],g:'Personal-Health-Record-System'},
  {k:'Full stack',t:'Real-time Chat App',d:'One-to-one and group messaging over Socket.io, with encrypted user data in MongoDB and a responsive Chakra UI.',w:'After a frontend internship, I wanted to learn the backend.',c:['MERN','Socket.io'],g:''}
 ];
-document.getElementById('projList').innerHTML=projects.map(p=>`<article class="proj${p.star?' star':''}"><span class="k">${esc(p.k)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><p class="why">${esc(p.w)}</p><div class="chips">${p.c.map(c=>`<span>${esc(c)}</span>`).join('')}</div>${p.g?`<a class="gh" href="https://github.com/prisha90/${esc(p.g)}">View on GitHub →</a>`:''}</article>`).join('');
+document.getElementById('projList').innerHTML=projects.map(p=>`<article class="proj${p.star?' star':''}"><span class="k">${esc(p.k)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><p class="why"><span>${esc(p.w)}</span></p><div class="chips">${p.c.map(c=>`<span>${esc(c)}</span>`).join('')}</div>${p.g?`<a class="gh" href="https://github.com/prisha90/${esc(p.g)}">View on GitHub →</a>`:''}</article>`).join('');
 
 const ic={
  puzzle:'<path d="M8 8h12a5 5 0 1 1 8 0h12v12a5 5 0 1 0 0 8v12H28a5 5 0 1 0-8 0H8V28a5 5 0 1 1 0-8z" fill="none" stroke="currentColor" stroke-width="3"/>',

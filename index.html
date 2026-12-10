@@ -249,7 +249,7 @@ nav a:hover{color:var(--navy);box-shadow:inset 0 -2px 0 var(--red)}
 </style>
 <section class="band" id="life"><div class="wrap">
   <h2>Off the clock</h2>
-  <p class="lead">I can't choose one hobby that is "most me". They're all pieces of the same puzzle.</p>
+  <p class="lead">I can't choose one hobby that is "most me". They're all pieces of the same puzzle. Hover or tap a card to flip it.</p>
   <div class="life" id="lifeList"></div>
 </div></section>
 
@@ -348,6 +348,20 @@ html.js .motto.rv p::before{transform:scale(0)}html.js .motto.rv.on p::before{tr
 @keyframes bob{50%{transform:translateY(-6px) rotate(-6deg)}}
 </style>
 <style>
+/* extra motion, round two */
+html.js h2.rv.on{animation:lock .7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes lock{from{transform:translateX(-46px) rotate(-4deg);opacity:0}60%{opacity:1}}
+.proj{transform-style:preserve-3d;will-change:transform}
+.hob{padding:0;perspective:900px;background:none;border:0;cursor:pointer}
+.hob .in{position:relative;min-height:170px;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.hob:hover .in,.hob.open .in,.hob:focus-visible .in{transform:rotateY(180deg)}
+.hob .fc,.hob .bc{position:absolute;inset:0;border-radius:18px;padding:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line);background:var(--card)}
+.hob .bc{transform:rotateY(180deg);background:var(--navy);border-color:var(--navy);justify-content:center}
+.hob .bc p{color:#e6eaf8;font-size:15.5px}
+.hob:hover{transform:none;box-shadow:none}
+#life{position:relative;overflow:hidden}
+</style>
+<style>
 @media(max-width:600px){
  .band{padding:44px 18px}
  h2{font-size:30px}
@@ -400,7 +414,7 @@ const life=[
  ['shuttle','','Badminton','My other court, and just as competitive.'],
  ['flag','navy','Formula 1','The races, and the aerodynamics and mechanics behind the cars.']
 ];
-document.getElementById('lifeList').innerHTML=life.map(([i,c,t,d])=>`<div class="hob ${c}"><svg viewBox="0 0 48 48" aria-hidden="true">${ic[i]}</svg><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+document.getElementById('lifeList').innerHTML=life.map(([i,c,t,d])=>`<div class="hob" tabindex="0"><div class="in"><div class="fc"><svg viewBox="0 0 48 48" aria-hidden="true">${ic[i]}</svg><h3>${esc(t)}</h3></div><div class="bc"><p>${esc(d)}</p></div></div></div>`).join('');
 
 const rv=document.querySelectorAll('.note,h2,.lead,.story,.think div,.proj,.quote,.ev,.hob,.lines li,.motto,.earlier div,.role');
 rv.forEach(e=>e.classList.add('rv'));
@@ -415,6 +429,15 @@ const snap=()=>{if(pz.classList.contains('done'))return;pz.classList.add('done')
   const a=Math.random()*Math.PI*2,v=90+Math.random()*160;
   d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v+60}px) rotate(${Math.random()*540}deg)`,opacity:0}],{duration:900+Math.random()*400,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>d.remove()}};
 art.addEventListener('click',snap);art.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();snap()}});
+
+
+const fine=matchMedia('(pointer:fine)').matches;
+// 5 flip on tap
+document.querySelectorAll('.hob').forEach(h=>{h.addEventListener('click',()=>h.classList.toggle('open'));h.addEventListener('keydown',e=>{if(e.key==='Enter'){h.classList.toggle('open')}})});
+// 7 tilt
+if(fine&&!still)document.querySelectorAll('.proj').forEach(c=>{
+ c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;c.style.transition='transform .1s';c.style.transform=`perspective(900px) rotateY(${dx*9}deg) rotateX(${-dy*9}deg) translateY(-4px)`});
+ c.addEventListener('mouseleave',()=>{c.style.transition='transform .4s';c.style.transform=''})});
 
 }
 </script>

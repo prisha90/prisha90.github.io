@@ -48,14 +48,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
 <style>
 nav{position:sticky;top:0;z-index:9;background:#faf5eaee;border-top:4px solid var(--navy);backdrop-filter:blur(8px);color:var(--ink);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,18px);flex-wrap:wrap}
-nav b{font-family:"DM Serif Display",serif;font-weight:400;font-size:22px;margin-right:auto;color:var(--navy)}
-nav b i{color:var(--red);font-style:normal}
+nav a.home{font-family:"DM Serif Display",serif;font-weight:400;font-size:22px;margin-right:auto;color:var(--navy);padding:4px 0;box-shadow:none}
+nav a.home i{color:var(--red);font-style:normal;display:inline-block;transition:transform .3s}
+nav a.home:hover{box-shadow:none}nav a.home:hover i{transform:scale(1.6)}
 nav .links{display:flex;gap:26px;flex-wrap:wrap}
 nav a{text-decoration:none;font-weight:600;font-size:14.5px;color:var(--soft);padding:8px 2px;white-space:nowrap}
 nav a:hover{color:var(--navy);box-shadow:inset 0 -2px 0 var(--red)}
 @media(max-width:700px){nav .wrap{gap:4px;padding-block:8px}nav .links{gap:20px;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 85%,transparent)}nav .links::-webkit-scrollbar{display:none}nav a{flex:none;font-size:14px}}
 </style>
-<nav><div class="wrap"><b>Prisha<i>.</i></b><div class="links"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#giving">Giving back</a><a href="#life">Off the clock</a><a href="#contact">Say hello</a></div></div></nav>
+<nav><div class="wrap"><a class="home" href="#top" aria-label="Back to top">Prisha<i>.</i></a><div class="links"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#giving">Giving back</a><a href="#life">Off the clock</a><a href="#contact">Say hello</a></div></div></nav>
 
 <style>
 .hero{background:var(--bg);color:var(--ink);padding:clamp(44px,6vw,88px) max(5vw,18px) clamp(56px,7vw,100px)}
@@ -73,7 +74,7 @@ nav a:hover{color:var(--navy);box-shadow:inset 0 -2px 0 var(--red)}
 .puzzle text.sub{font-size:18px;font-weight:600}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.puzzle{max-width:400px}}
 </style>
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap">
     <div>
       <small>Associate Product Manager · Fintech</small>

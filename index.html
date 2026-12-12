@@ -34,7 +34,7 @@ h2::before{content:"";display:block;width:44px;height:3px;background:var(--red);
 h3{font-size:23px}
 p{margin:0 0 12px}
 a{color:inherit}
-.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.band{padding:clamp(36px,4.4vw,56px) max(5vw,18px)}
 .wrap{max-width:1180px;margin:0 auto}
 .alt{background:var(--alt)}
 .lead{font-size:18px;color:var(--soft);max-width:62ch}
@@ -363,7 +363,7 @@ html.js h2.rv.on{animation:lock .7s cubic-bezier(.3,1.5,.5,1) both}
 </style>
 <style>
 @media(max-width:600px){
- .band{padding:44px 18px}
+ .band{padding:36px 18px}
  h2{font-size:30px}
  .hero{padding:36px 18px 48px}
  .hero h1{font-size:44px}
@@ -418,7 +418,7 @@ document.getElementById('lifeList').innerHTML=life.map(([i,c,t,d])=>`<div class=
 
 const rv=document.querySelectorAll('.note,h2,.lead,.story,.think div,.proj,.quote,.ev,.hob,.lines li,.motto,.earlier div,.role');
 rv.forEach(e=>e.classList.add('rv'));
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const sib=[...en.target.parentElement.children].indexOf(en.target);en.target.style.transitionDelay=Math.min(sib,6)*70+'ms';en.target.classList.add('on');const t=en.target;setTimeout(()=>t.style.transitionDelay='',1300);io.unobserve(t)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const sib=[...en.target.parentElement.children].indexOf(en.target);en.target.style.transitionDelay=Math.min(sib,6)*70+'ms';en.target.classList.add('on');const t=en.target;setTimeout(()=>t.style.transitionDelay='',1300);io.unobserve(t)}}),{threshold:0,rootMargin:'0px 0px 120px 0px'});
 rv.forEach(e=>io.observe(e));
 setTimeout(()=>rv.forEach(e=>e.classList.add('on')),6000);
 const pz=document.querySelector('.puzzle'),art=pz.querySelector('.art'),hint=document.querySelector('.hint');

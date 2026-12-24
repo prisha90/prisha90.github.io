@@ -57,7 +57,7 @@ nav .say{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;b
 nav .say:hover{background:#fff;color:#0a1338}
 @media(max-width:760px){nav .links{display:none}}
 </style>
-<nav aria-label="Main"><div class="wrap"><a class="home" href="#top" aria-label="Prisha Agarwal, back to top">Prisha Agarwal</a><div class="links"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#giving">Giving back</a><a href="#life">Off the clock</a><a href="https://prisha90.github.io/work/">At work</a></div><a class="say" href="#contact">Say hello</a></div></nav>
+<nav aria-label="Main"><div class="wrap"><a class="home" href="#top" aria-label="Prisha Agarwal, back to top">Prisha Agarwal</a><div class="links"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#giving">Giving back</a><a href="#life">Off the clock</a></div><a class="say" href="#contact">Say hello</a></div></nav>
 
 <style>
 .hero{background:var(--bg);color:var(--ink);padding:clamp(44px,6vw,88px) max(5vw,18px) clamp(56px,7vw,100px)}
@@ -128,12 +128,15 @@ nav .say:hover{background:#fff;color:#0a1338}
 .now b{font-family:"DM Serif Display",serif;font-weight:400;font-size:22px;color:var(--navy);display:flex;align-items:center;gap:10px}
 .now b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px #8a1a2222}}
+.now a.pp{color:var(--red);font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+.hob .pp-go{margin-top:12px;align-self:flex-start;color:#fff;font-weight:800;font-size:15px;text-decoration:underline;text-decoration-color:#cdd4ee;text-underline-offset:4px}
+.hob .pp-go:hover{text-decoration-color:#fff}
 .now span{color:var(--soft);font-size:15.5px}.now span strong{color:var(--navy);font-weight:700}
 </style>
 <section class="now" aria-label="Right now"><div class="wrap"><b>Right now</b>
 <span><strong>Learning:</strong> how cross-border payments work, from correspondent banking and FX to real-time links like UPI–PayNow</span>
 <span><strong>Exploring:</strong> digital banking and lending outside India</span>
-<span><strong>Watching:</strong> every F1 race I can, and the aerodynamics behind it</span>
+<span><strong>Building:</strong> <a class="pp" href="https://paddockpoints.pages.dev">Paddock Points</a>, my F1 championship calculator</span>
 <span><strong>Hunting:</strong> my unknown unknowns</span>
 </div></section>
 <section class="band motto"><p>There is a win and there is a learn.<span>The line I picked up in my first months in product, and still work by.</span></p></section>
@@ -413,9 +416,9 @@ const life=[
  ['whisk','red','Baking and cooking','Half plan, half improvisation. A plan with room for imperfection is what makes it perfect.'],
  ['ball','','Basketball','College team, bronze among the top ten colleges. Sometimes you win, sometimes you learn.'],
  ['shuttle','','Badminton','My other court, and just as competitive.'],
- ['flag','navy','Formula 1','The races, and the aerodynamics and mechanics behind the cars.']
+ ['flag','navy','Formula 1','The races, and the aerodynamics and mechanics behind the cars. I built Paddock Points, a calculator for who can still win the title.','https://paddockpoints.pages.dev']
 ];
-document.getElementById('lifeList').innerHTML=life.map(([i,c,t,d])=>`<div class="hob" tabindex="0"><div class="in"><div class="fc"><svg viewBox="0 0 48 48" aria-hidden="true">${ic[i]}</svg><h3>${esc(t)}</h3></div><div class="bc"><p>${esc(d)}</p></div></div></div>`).join('');
+document.getElementById('lifeList').innerHTML=life.map(([i,c,t,d,u])=>`<div class="hob" tabindex="0"><div class="in"><div class="fc"><svg viewBox="0 0 48 48" aria-hidden="true">${ic[i]}</svg><h3>${esc(t)}</h3></div><div class="bc"><p>${esc(d)}</p>${u?`<a class="pp-go" href="${esc(u)}" onclick="event.stopPropagation()">Visit Paddock Points →</a>`:""}</div></div></div>`).join('');
 
 const rv=document.querySelectorAll('.note,h2,.lead,.story,.think div,.proj,.quote,.ev,.hob,.lines li,.motto,.earlier div,.role');
 rv.forEach(e=>e.classList.add('rv'));
